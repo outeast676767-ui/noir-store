@@ -1,0 +1,367 @@
+
+/* =================================
+   NOIR — CINEMATIC HERO
+================================= */
+
+.hero {
+    position: relative;
+    min-height: 760px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 8%;
+    background:
+        radial-gradient(
+            ellipse at 75% 48%,
+            rgba(135, 0, 22, 0.32),
+            transparent 48%
+        ),
+        linear-gradient(110deg, #080808, #140608 65%, #080808);
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 70px 70px;
+    mask-image: linear-gradient(to right, transparent, black);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 600px;
+    animation: noirTextReveal 1s ease both;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d7aeb3;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+}
+
+.hero-label i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e51b3e;
+    box-shadow: 0 0 15px #e51b3e;
+}
+
+.hero-content h1 {
+    font-size: clamp(65px, 8vw, 120px);
+    line-height: 0.88;
+    font-weight: 900;
+    letter-spacing: -7px;
+    color: #f5f0f0;
+    margin: 0 0 35px;
+}
+
+.hero-content h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #d92745;
+    text-shadow: 0 0 35px rgba(180, 0, 30, 0.12);
+}
+
+.hero-content p {
+    max-width: 390px;
+    color: #aaa0a2;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin-bottom: 38px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 25px;
+    color: white;
+    background: #b70d2d;
+    border: 1px solid #d72a49;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.35s ease;
+}
+
+.hero-button:hover {
+    background: #e0183e;
+    box-shadow: 0 0 35px rgba(220, 15, 55, 0.4);
+    transform: translateY(-4px);
+}
+
+.hero-meta {
+    display: flex;
+    gap: 35px;
+    margin-top: 85px;
+    color: #6f6265;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 540px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: noirVisualReveal 1.2s ease both;
+}
+.hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-visual {
+    z-index: 2;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: rgba(190, 0, 35, 0.22);
+    filter: blur(100px);
+    z-index: 0;
+}
+
+.hero-orbit {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    transform: rotate(-25deg) scaleY(0.55);
+}
+
+.hero-sneaker {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: min(100%, 650px);
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 35px 35px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 0 35px rgba(220, 0, 40, 0.2));
+    transform: rotate(-7deg);
+    animation: noirSneakerFloat 6s ease-in-out infinite;
+}
+
+.hero-side-text {
+    position: absolute;
+    right: -45px;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: rgba(255,255,255,0.28);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.hero-index {
+    position: absolute;
+    right: 5px;
+    bottom: 20px;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.hero-index span {
+    color: #a52a40;
+}
+
+/* ANIMATIONS */
+
+@keyframes noirSneakerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-7deg);
+    }
+    50% {
+        transform: translateY(-16px) rotate(-5deg);
+    }
+}
+
+@keyframes noirTextReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes noirVisualReveal {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 85px 6% 45px;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero-label {
+        justify-content: center;
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(58px, 12vw, 88px);
+        letter-spacing: -4px;
+        line-height: 0.95;
+        margin-bottom: 25px;
+    }
+
+    .hero-content p {
+        max-width: 420px;
+        margin: 0 auto 30px;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-button {
+        justify-content: center;
+    }
+
+    .hero-meta {
+        justify-content: center;
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+        margin-top: 10px;
+    }
+
+    .hero-sneaker {
+        width: 100%;
+        max-width: 560px;
+    }
+
+    .hero-glow {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-orbit {
+        width: 350px;
+        height: 350px;
+    }
+
+    .hero-side-text {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 65px 5% 30px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 22px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(48px, 13vw, 62px);
+        letter-spacing: -3px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        line-height: 1.75;
+        padding: 0 5px;
+    }
+
+    .hero-button {
+        padding: 15px 20px;
+        font-size: 10px;
+        gap: 15px;
+    }
+
+    .hero-meta {
+        gap: 13px;
+        font-size: 7px;
+        letter-spacing: 1px;
+        margin-top: 32px;
+    }
+
+    .hero-visual {
+        min-height: 270px;
+        margin-top: 5px;
+    }
+
+    .hero-sneaker {
+        width: 115%;
+        max-width: 430px;
+    }
+
+    .hero-glow {
+        width: 230px;
+        height: 230px;
+        filter: blur(75px);
+    }
+
+    .hero-orbit {
+        width: 260px;
+        height: 260px;
+    }
+
+    .hero-index {
+        right: 0;
+        bottom: 5px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content,
+    .hero-visual,
+    .hero-sneaker {
+        animation: none;
+    }
+}

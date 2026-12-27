@@ -1,0 +1,17 @@
+import {createClient} from '@supabase/supabase-js';
+const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
+console.log('URL:', supabaseUrl);
+console.log ('KEY EXISTS:', Boolean(supabaseKey));
+export const supabase=createClient(
+    supabaseUrl,
+    supabaseKey,
+    {
+        auth: {
+            flowType: 'implicit',
+            detectSessionInUrl: true,
+            autoRefreshToken: true,
+            persistSession: true,
+        },
+    }
+);
