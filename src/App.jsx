@@ -27,7 +27,7 @@ function Home() {
 function App() {
     return (
         <CartProvider>
-          <BrowserRouter>
+          <BrowserRouter basename="/noir-store">
               <Header />
               <Routes>
                   <Route path="/" element={<Home />}/>
