@@ -16,6 +16,11 @@ function Login() {
             email: email.trim(),
             password,
         });
+        console.log("LOGIN RESULT:", {
+            hasSession: Boolean(data?.session),
+            hasUser: Boolean(data?.user),
+            error: error?.message ?? null,
+        });
         if (error) {
             setMessage(error.message);
             return;
