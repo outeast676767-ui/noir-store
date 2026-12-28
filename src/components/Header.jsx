@@ -27,12 +27,12 @@ function Header() {
     const {cart}=useCart();
     return(
         <header className="header">
-            <a href="/" className="logo">NOIR<span>.</span></a>
+            <Link to="/" className="logo">NOIR<span>.</span></Link>
             <nav className="nav">
-                <a href="/">Главная</a>
-                <a href="/catalog">Каталог</a>
-                <a href="/about">О нас</a>
-                <a href="/contacts">Контакты</a>
+                <Link to="/">Главная</Link>
+                <Link to="/catalog">Каталог</Link>
+                <Link to="/about">О нас</Link>
+                <Link to="/contacts">Контакты</Link>
                 {user ? (<>
                     <Link to="/profile">
                         ПРОФИЛЬ
