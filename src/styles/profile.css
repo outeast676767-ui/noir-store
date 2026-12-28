@@ -1,0 +1,140 @@
+.profile-page {
+    min-height: 100vh;
+    padding: 70px 8%;
+    background:
+        radial-gradient(ellipse at 85% 10%, rgba(130, 0, 0, 0.13), transparent 35%),
+        #080808;
+    color: #fff;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+.profile-title {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    letter-spacing: 8px;
+}
+
+.profile-title span,
+.profile-section-title span {
+    color: #e50914;
+}
+
+.profile-subtitle {
+    margin-top: 12px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.profile-logout {
+    padding: 13px 25px;
+    border: 1px solid #e50914;
+    border-radius: 8px;
+    background: transparent;
+    color: #e50914;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-logout:hover {
+    background: #e50914;
+    color: white;
+    box-shadow: 0 0 25px #e5091440;
+}
+
+.profile-user {
+    display: inline-block;
+    padding: 20px 25px;
+    margin-bottom: 65px;
+    border: 1px solid #242424;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #151515, #0d0d0d);
+    color: #aaa;
+}
+
+.profile-section-title {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.profile-line {
+    width: 65px;
+    height: 3px;
+    background: #e50914;
+    margin-bottom: 30px;
+}
+
+.profile-empty {
+    color: #666;
+    padding: 30px 0;
+}
+
+.profile-orders {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.profile-order {
+    padding: 25px;
+    border: 1px solid #252525;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #151515, #0b0b0b);
+    transition: 0.3s;
+}
+
+.profile-order:hover {
+    transform: translateY(-5px);
+    border-color: #e5091480;
+    box-shadow: 0 12px 35px #000;
+}
+
+.profile-order-number {
+    color: #888;
+    font-size: 13px;
+}
+
+.profile-order-total {
+    margin-top: 15px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.profile-order-item {
+    margin-top: 12px;
+    color: #999;
+    font-size: 13px;
+}
+
+.profile-order-date {
+    margin-top: 20px;
+    color: #666;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .profile-page {
+        padding: 45px 6%;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-title {
+        letter-spacing: 5px;
+    }
+}
