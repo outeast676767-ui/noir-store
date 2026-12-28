@@ -1,94 +1,129 @@
-import {useEffect, useState} from 'react';
-import {supabase} from '../lib/supabase.js';
-import {useNavigate} from 'react-router-dom';
+
+import { useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase.js';
+import { useNavigate } from 'react-router-dom';
+import '../styles/profile.css';
+
 function Profile() {
-    const navigate=useNavigate();
-    const handleLogout=async() => {
+    const navigate = useNavigate();
+
+    const [user, setUser] = useState(null);
+    const [orders, setOrders] = useState([]);
+
+    const handleLogout = async () => {
         await supabase.auth.signOut();
         navigate('/login');
     };
-    const [user, setUser]=useState(null);
-    const [orders, setOrders]=useState([]);
+
     useEffect(() => {
-        supabase.auth.getUser().then(({data,
-            error
-        }) => {
+        supabase.auth.getUser().then(({ data, error }) => {
             if (!error) {
                 setUser(data.user);
             }
         });
     }, []);
+
     useEffect(() => {
         if (!user) return;
-        const fetchOrders=async() => {
-            const {data, error} = await supabase
-            .from('orders')
-            .select('*')
-            .eq('user_id', user.id)
-            .order('created_at', {ascending: false});
+
+        const fetchOrders = async () => {
+            const { data, error } = await supabase
+                .from('orders')
+                .select('*')
+                .eq('user_id', user.id)
+                .order('created_at', { ascending: false });
+
             if (error) {
                 console.error(error.message);
                 return;
             }
+
             setOrders(data);
         };
+
         fetchOrders();
     }, [user]);
+
     return (
-        <div className="min-h-screen bg-[#080808] text-white px-6 py-12 md:px-16">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-widest">
-                MY <span className="text-red-600">NOIR</span>
-            </h1>
-            <p className="mt-3 text-sm tracking-[0.3em] text-gray-500 uppercase">
-                Личный кабинет
-            </p>
-            <button onClick={handleLogout} className="mt-6 border
-            border-red-600 text-red-500 px-6 py-2 rounded-lg hover:bg-red-600
-            hover:text-white transition">
-                ВЫЙТИ ИЗ АККАУНТА
-            </button>
+        <div className="profile-page">
+
+            <div className="profile-header">
+                <div>
+                    <h1 className="profile-title">
+                        MY <span>NOIR</span>
+                    </h1>
+
+                    <p className="profile-subtitle">
+                        Личный кабинет
+                    </p>
+                </div>
+
+                <button
+                    onClick={handleLogout}
+                    className="profile-logout"
+                >
+                    ВЫЙТИ ИЗ АККАУНТА
+                </button>
+            </div>
+
             {user ? (
-                <p className="mt-4 text-gray-400">
+                <div className="profile-user">
                     {user.user_metadata?.name || user.email}
-                </p>
-            ) :( 
-                <p className="mt-4 text-gray-400">
-                    Загрузка профиля...
-                </p>
-            )}
-            <h2 className="mt-14 mb-6 text-2x1 font-semibold tracking-widest">
-                ИСТОРИЯ <span className="text-red-600">ЗАКАЗОВ</span>
-            </h2>
-            <div className="w-20 h-1 bg-red-600 mb-8"></div>
-            {orders.length===0 ? (
-                <p className="text-gray-500">
-                    У вас пока нет заказов
-                </p>
+                </div>
             ) : (
-                <div className="space-y-4">
-                    {orders.map((order) => (
-                        <div key={order.id} className="border border-gray-800
-                        bg-[#111111] p-6 rounded-2xl hover:border-red-600/60 transition
-                        duration-300">
-                            <p>Заказ №{order.id}</p>
-                            <p className="mt-3 text-xl font-semibold">
-                                {order.total} рублей
-                            </p>
-                            <div className="mt-3">
-                                {order.items.map((item, index) => (
-                                    <p key={index} className="text-gray-400 mt-2 text-sm">
-                                        {item.name} &times; {item.quantity}
-                                    </p>
-                                ))}
-                            </div>
-                            <p className="text-gray-500">
-                                {new Date(order.created_at).toLocaleDateString('ru-RU')}
-                            </p>
-                        </div>
-                    ))}
+                <div className="profile-user">
+                    Загрузка профиля...
                 </div>
             )}
+
+            <section>
+                <h2 className="profile-section-title">
+                    ИСТОРИЯ <span>ЗАКАЗОВ</span>
+                </h2>
+
+                <div className="profile-line"></div>
+
+                {orders.length === 0 ? (
+                    <p className="profile-empty">
+                        У вас пока нет заказов
+                    </p>
+                ) : (
+                    <div className="profile-orders">
+                        {orders.map((order) => (
+                            <div
+                                key={order.id}
+                                className="profile-order"
+                            >
+                                <p className="profile-order-number">
+                                    Заказ №{order.id}
+                                </p>
+
+                                <p className="profile-order-total">
+                                    {order.total} ₽
+                                </p>
+
+                                <div>
+                                    {order.items.map((item, index) => (
+                                        <p
+                                            key={index}
+                                            className="profile-order-item"
+                                        >
+                                            {item.name} × {item.quantity}
+                                        </p>
+                                    ))}
+                                </div>
+
+                                <p className="profile-order-date">
+                                    {new Date(order.created_at).toLocaleDateString('ru-RU')}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </section>
+
         </div>
     );
 }
+
 export default Profile;
