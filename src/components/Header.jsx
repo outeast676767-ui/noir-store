@@ -22,7 +22,7 @@ function Header() {
             console.error(error.message);
             return;
         }
-        window.location.href='/login';
+        window.location.href='/noir-store/login';
     };
     const {cart}=useCart();
     return(
