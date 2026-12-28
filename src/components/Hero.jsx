@@ -1,9 +1,9 @@
-
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import sneakerImage from "../assets/noir-hero.webp";
 import "../styles/hero.css";
 import { motion } from "framer-motion";
-
+const MotionLink = motion(Link);
 function Hero() {
     return (
         <section className="hero">
@@ -41,16 +41,16 @@ function Hero() {
                     Создавай собственные правила.
                     Открой новую эстетику NOIR.
                 </motion.p>
-                <motion.a
-                href="/catalog"
-                className="hero-button"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.9 }}
-                >
+                <MotionLink
+                    to="/catalog"
+                    className="hero-button"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.9 }}
+                    >
                     EXPLORE COLLECTION
                     <ArrowUpRight size={19} />
-                </motion.a>
+                </MotionLink>
                 <motion.div
                 className="hero-meta"
                 initial={{ opacity: 0 }}
