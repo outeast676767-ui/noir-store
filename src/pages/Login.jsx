@@ -9,6 +9,7 @@ function Login() {
     const [password, setPassword]= useState('');
     const handleLogin=async (e) => {
         e.preventDefault();
+        console.log("LOGIN BUTTON CLICKED");
         setMessage('Выполняется вход...');
         const {data, error} = await
         supabase.auth.signInWithPassword({
