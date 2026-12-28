@@ -2,25 +2,28 @@
 import "../styles/about.css";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import identityImage from "../assets/about-identity.jpg";
+import qualityImage from "../assets/about-quality.jpg";
+import freedomImage from "../assets/about-freedom.jpg";
 
 const principles = [
     {
         number: "01",
         title: "IDENTITY",
         text: "Не следуй чужому стилю. Создавай собственный.",
-        image: "/src/assets/about-identity.jpg",
+        image: identityImage,
     },
     {
         number: "02",
         title: "QUALITY",
         text: "Внимание к деталям. Ничего лишнего.",
-        image: "/src/assets/about-quality.jpg",
+        image: qualityImage,
     },
     {
         number: "03",
         title: "FREEDOM",
         text: "Выражай себя. Не ограничивай свою индивидуальность.",
-        image: "/src/assets/about-freedom.jpg",
+        image: freedomImage,
     },
 ];
 
